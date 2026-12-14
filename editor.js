@@ -11,10 +11,11 @@ function message(title,txt){
  const p=document.createElement('p');p.textContent=txt;$('content').append(p);$('dialog').showModal();
 }
 $('close').onclick=()=>$('dialog').close();
-$('how').onclick=()=>message('How it works','Start with a sample or edit the brief. All four layouts and caption suggestions update locally. Edit any caption to keep your wording. Restore suggestion reconnects it to the brief.\n\nReview source accuracy, rights and channel copy before exporting four PNGs, an editorial draft and a handoff. Video export records a silent six-second animation separately. Nothing is posted.\n\nReloading clears this session. Save your files first. '+(profile.notice||'The starter uses templates and requires no account.'));
+$('how').onclick=()=>message('How it works','Start with a sample or edit the brief. All four layouts and caption suggestions update locally. Edit any caption to keep your wording. Restore suggestion reconnects it to the brief.\n\nReview source accuracy, rights and channel copy before exporting four PNGs, an editorial draft and a handoff. Video export records a silent six-second animation separately. Nothing is posted.\n\nReloading clears this session. Save your files first. '+(profile.notice||'This optional companion uses templates. To save a draft in local Studio, use handoff.mjs from the repository. Instagram stays in the handoff notes.'));
 document.body.style.setProperty('--accent',profile.accent);
 $('edition').textContent=profile.subtitle;
 if(profile.decorate)profile.decorate($);else{
+ const studio=document.createElement('a');studio.href='https://pulse-studio-sevenfourone.dimitri-base-eth.chatgpt.site/';studio.textContent='Open full Studio ↗';studio.target='_blank';studio.rel='noopener';studio.style='color:var(--accent);font-weight:600';$('privacy').before(studio);
  const a=document.createElement('a');a.href='https://github.com/FibonacciAi/pulse-studio-kit';a.textContent='GitHub ↗';a.target='_blank';a.rel='noopener';a.style='color:inherit;text-decoration:none;font-size:12px';$('privacy').before(a)
 }
 for(const [key,[label,max]] of Object.entries(inputs)){
@@ -100,7 +101,7 @@ function save(blob,file){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 function pack(){
- const platform_copy=Object.fromEntries(platforms.map((k,i)=>[k.toLowerCase(),caption(i)]));
+ const platform_copy={x:caption(1),tiktok:caption(2),youtube:caption(3)};
  return {title:item.title,platform_copy,script:[item.title,item.body,item.cta].join(' '),cards:[{heading:item.title,body:item.body,accent:'orange'}],source_urls:/^https:\/\/[^\s]+$/i.test(item.source)?[item.source]:[],facts:'not_verified',publication:'not_performed'}
 }
 async function download(video){
