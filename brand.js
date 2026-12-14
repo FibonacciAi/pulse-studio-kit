@@ -1,0 +1,5 @@
+window.brand={name:'Fieldwork',accent:'#5145bb',subtitle:'Campaign kit',examples:[
+{name:'The night market',title:'Meet us after dark.',body:'Twenty local makers take over the old print works this Friday. Doors open at six. Bring a tote and a friend.',cta:'Plan your visit',eyebrow:'Fieldwork   /   Night market',color:'#c6fa4a',background:'#141e1c',source:'Example event brief'},
+{name:'Launch announcement',title:'Take the long way home.',body:'Our first pocket guide brings together twelve quiet walks through the city. Pick up a copy at the studio this weekend.',cta:'Browse the guide',eyebrow:'The walking series   /   01',color:'#ff6846',background:'#281730',source:'Example product brief'},
+{name:'Workshop signup',title:'Build your first typeface.',body:'Bring a pencil and a favorite letter. In two hours you’ll draw your first alphabet and print a specimen to take home.',cta:'Save a seat',eyebrow:'Open studio   /   Workshop',color:'#75d9ff',background:'#071654',source:'Example workshop brief'}
+]}
